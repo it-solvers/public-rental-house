@@ -18,3 +18,5 @@
 모집공고 통합 재검증: `npm run verify` TypeScript 통과, Node 테스트 32개 및 UI 테스트 14개 통과. 실제 제공 응답 구조를 이용한 모의 매핑·지역별 행·분양 제외·캐시·관심 갱신 검사. `EXPO_NO_DOTENV=1 expo export --platform android --output-dir /private/tmp/public-rental-notice-export` 번들 생성 성공. 실제 API 호출 및 APK·기기 실행은 미검증.
 
 주택유형 선택 검증: `npm run verify` 타입 검사 및 Node 33개, UI 15개 통과. 선택·전체 해제와 미제공 유형 제외를 모의 테스트했다. 실제 기기 실행은 확인하지 못했다.
+
+2026-12-23: 실제 API 호출과 앱의 요청·매퍼 코드를 사용하여 청약홈 공고, 마이홈 공고, 서울 종로구 마이홈 단지 각 첫 20건을 변환했다. 각 20건 변환, 제외 0건. 청약홈 주택형은 HTTP 200과 응답 필드만 확인했으며 조건을 넣어도 전체 건수가 반환되어 공고별 연결을 검증하지 못했다. API 필드의 의미와 단위 전부를 검증한 것은 아니다. `npm run verify`는 타입 검사, Node 33개 및 모의 UI 15개 통과. `adb devices`에서 연결 기기는 없었다.
