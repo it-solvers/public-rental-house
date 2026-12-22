@@ -1,4 +1,5 @@
 import * as SQLite from 'expo-sqlite';
+import { Platform } from 'react-native';
 import type { Housing, Settings } from '../../models/housing';
 import { migrate } from './migrations';
 
@@ -7,7 +8,11 @@ let connection: Promise<SQLite.SQLiteDatabase> | undefined;
 async function db() {
   if (!connection) connection = SQLite.openDatabaseAsync('housing.db').then(async (database) => {
     await database.execAsync('PRAGMA journal_mode = WAL;');
-    await migrate(database);
+    await migrate(Platform.OS === 'web' ? {
+      execAsync: sql => database.execAsync(sql),
+      getFirstAsync: sql => database.getFirstAsync(sql),
+      withExclusiveTransactionAsync: task => database.withTransactionAsync(() => task(database)),
+    } : database);
     return database;
   }).catch((error) => { connection = undefined; throw error; });
   return connection;
