@@ -10,7 +10,8 @@
     "test": "node --import tsx --test tests/*.test.ts",
     "verify": "npm run typecheck && npm test && npm run test:ui",
     "test:ui": "jest --runInBand --no-watchman --config '{\"preset\":\"jest-expo/android\",\"testMatch\":[\"**/test-ui/*.test.js\"]}'",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "build:web": "expo export --platform web"
   },
   "dependencies": {
     "@react-navigation/bottom-tabs": "^7.22.0",
