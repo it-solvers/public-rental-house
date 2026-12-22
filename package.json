@@ -9,18 +9,22 @@
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
     "verify": "npm run typecheck && npm test && npm run test:ui",
-    "test:ui": "jest --runInBand --no-watchman --config '{\"preset\":\"jest-expo/android\",\"testMatch\":[\"**/test-ui/*.test.js\"]}'"
+    "test:ui": "jest --runInBand --no-watchman --config '{\"preset\":\"jest-expo/android\",\"testMatch\":[\"**/test-ui/*.test.js\"]}'",
+    "web": "expo start --web"
   },
   "dependencies": {
+    "@react-navigation/bottom-tabs": "^7.22.0",
+    "@react-navigation/native": "^7.5.2",
+    "@react-navigation/native-stack": "^7.21.1",
     "expo": "~58.1.1",
     "expo-sqlite": "~58.0.18",
     "react": "19.3.0",
+    "react-dom": "19.3.0",
     "react-native": "0.88.1",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.30.1",
-    "@react-navigation/native": "^7.5.2",
-    "@react-navigation/native-stack": "^7.21.1",
-    "@react-navigation/bottom-tabs": "^7.22.0"
+    "react-native-web": "~0.21.4",
+    "@expo/metro-runtime": "~58.0.18"
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
@@ -30,6 +34,6 @@
     "@testing-library/react-native": "^14.1.1",
     "jest": "^30.5.2",
     "jest-expo": "^58.0.16",
-    "react-test-renderer": "^19.3.0"
+    "react-test-renderer": "19.3.0"
   }
 }
