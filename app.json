@@ -1,0 +1,1 @@
+{ "expo": { "name": "임대주택 찾기 (개발용)", "slug": "public-rental-housing", "version": "0.1.0", "orientation": "portrait", "userInterfaceStyle": "automatic", "android": { "package": "kr.example.publicrentalhousing", "versionCode": 1 }, "plugins": ["expo-sqlite"] } }
