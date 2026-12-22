@@ -8,3 +8,4 @@ Node 22.13 이상과 Android SDK가 필요합니다. 인터넷이 가능한 환�
 현재 개발 환경에서는 레지스트리 접근이 차단되어 독립 설치를 완료하지 못했습니다. `node_modules`는 이 컴퓨터의 다른 프로젝트를 가리키는 임시 링크입니다. Android JS 번들 생성은 성공했지만 기기 실행·APK/AAB 빌드는 미검증입니다. 데이터 계약, 미완료 및 테스트 결과는 [TASKS.md](TASKS.md), [TEST-REPORT.md](TEST-REPORT.md), [PROGRESS.md](PROGRESS.md)를 확인하세요.
 # public-rental-house
 # public-rental-house
+# public-rental-house
