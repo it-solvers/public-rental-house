@@ -3,13 +3,13 @@ import { Pressable, Text, View, TextInput } from 'react-native';
 import type { Colors } from '../theme';
 import type { Housing } from '../models/housing';
 
-export function Button({ label, onPress, colors }: {label:string; onPress:()=>void; colors:Colors}) { return <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={{minHeight:48, padding:12, justifyContent:'center', borderWidth:1, borderColor:colors.accent, borderRadius:8, marginVertical:4}}><Text style={{color:colors.accent, fontSize:16, fontWeight:'600'}}>{label}</Text></Pressable>; }
-export function Field({ label, value, onChange, onBlur, colors, numeric=false }: {label:string; value:string; onChange:(v:string)=>void; onBlur?:()=>void; colors:Colors; numeric?:boolean}) { return <View style={{marginVertical:6}}><Text style={{color:colors.text, fontSize:16}}>{label}</Text><TextInput accessibilityLabel={label} value={value} onChangeText={onChange} onBlur={onBlur} keyboardType={numeric?'numeric':'default'} style={{color:colors.text, backgroundColor:colors.card, borderColor:colors.border, borderWidth:1, borderRadius:8, padding:10, minHeight:48,fontSize:16}} /></View>; }
+export function Button({ label, onPress, colors }: {label:string; onPress:()=>void; colors:Colors}) { return <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={{minHeight:52, paddingHorizontal:16, justifyContent:'center', alignItems:'center', borderWidth:1, borderColor:colors.border, backgroundColor:colors.card, borderRadius:12, marginVertical:6}}><Text style={{color:colors.accent, fontSize:16, fontWeight:'700'}}>{label}</Text></Pressable>; }
+export function Field({ label, value, onChange, onBlur, colors, numeric=false }: {label:string; value:string; onChange:(v:string)=>void; onBlur?:()=>void; colors:Colors; numeric?:boolean}) { return <View style={{marginVertical:7}}><Text style={{color:colors.muted, fontSize:14, marginBottom:5}}>{label}</Text><TextInput accessibilityLabel={label} value={value} onChangeText={onChange} onBlur={onBlur} keyboardType={numeric?'numeric':'default'} style={{color:colors.text, backgroundColor:colors.soft, borderColor:colors.border, borderWidth:1, borderRadius:14, padding:12, minHeight:52,fontSize:16}} /></View>; }
 export const money = (n?:number) => n == null ? '정보 미제공' : `${n.toLocaleString()}원`;
 export function Card({item, favorite, onOpen, onFavorite, colors}:{item:Housing; favorite:boolean; onOpen:()=>void; onFavorite:()=>void; colors:Colors}) {
   const isComplex = item.kind === 'complex';
   const textStyle = {fontSize:16,color:colors.text};
-  return <View style={{backgroundColor:colors.card,padding:16,borderRadius:10,marginVertical:6,borderWidth:1,borderColor:colors.border}}>
+  return <View style={{backgroundColor:colors.card,padding:16,borderRadius:16,marginVertical:7,borderWidth:1,borderColor:colors.border}}>
     <Pressable accessibilityRole="button" accessibilityLabel={`${item.title} ${isComplex?'단지정보 ':' '}상세 보기`.replace(/ +/g,' ')} onPress={onOpen}>
       <Text style={{fontSize:18,fontWeight:'700',color:colors.text}}>{item.title}</Text>
       <Text style={{fontSize:16,color:colors.muted,marginTop:6}}>{isComplex?'단지정보':item.category==='public'?'공공임대':'공공지원 민간임대'} · {item.provider || '공급기관 미제공'} · {item.type || '유형 미제공'}</Text>
