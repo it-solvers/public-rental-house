@@ -12,14 +12,14 @@ export function Card({item, favorite, onOpen, onFavorite, colors}:{item:Housing;
   return <View style={{backgroundColor:colors.card,padding:16,borderRadius:16,marginVertical:7,borderWidth:1,borderColor:colors.border}}>
     <Pressable accessibilityRole="button" accessibilityLabel={`${item.title} ${isComplex?'단지정보 ':' '}상세 보기`.replace(/ +/g,' ')} onPress={onOpen}>
       <Text style={{fontSize:18,fontWeight:'700',color:colors.text}}>{item.title}</Text>
-      <Text style={{fontSize:16,color:colors.muted,marginTop:6}}>{isComplex?'단지정보':item.category==='public'?'공공임대':'공공지원 민간임대'} · {item.provider || '공급기관 미제공'} · {item.type || '유형 미제공'}</Text>
+      <Text style={{fontSize:16,color:colors.accent,marginTop:6}}>{isComplex?'단지정보':item.category==='public'?'공공임대':'공공지원 민간임대'} · {item.provider || '공급기관 미제공'} · {item.type || '유형 미제공'}</Text>
       <Text style={{...textStyle,marginTop:6}}>{item.address || [item.region,item.district].filter(Boolean).join(' ') || '주소 미제공'}</Text>
       {!isComplex && item.houseForm && <Text style={textStyle}>주택 형태 {item.houseForm}</Text>}
-      {!isComplex && item.sourceStatus && <Text style={textStyle}>공고 상태 {item.sourceStatus}</Text>}
+      {!isComplex && item.sourceStatus && <Text style={{...textStyle,color:colors.danger}}>공고 상태 {item.sourceStatus}</Text>}
       {!isComplex && item.previousNoticeId && <Text style={textStyle}>이전 공고번호 {item.previousNoticeId}</Text>}
       {isComplex && <Text style={textStyle}>주택형 {item.houseStyle || '미제공'} · 전용면적 {item.area == null ? '미제공' : `${item.area}㎡`}</Text>}
       <Text style={textStyle}>{isComplex?'기본 보증금':'보증금'} {money(item.deposit)} / {isComplex?'기본 월 임대료':'월'} {money(item.monthlyRent)}</Text>
-      {isComplex ? <Text style={textStyle}>세대수 (단지정보) {item.complexHouseholds == null ? '미제공' : `${item.complexHouseholds}세대`}</Text> : <Text style={textStyle}>접수 {item.startsAt || '미제공'} ~ {item.endsAt || '미제공'} · {({open:'접수 중',closed:'마감',upcoming:'접수 예정',unknown:'확인 필요'})[item.status]}</Text>}
+      {isComplex ? <Text style={textStyle}>세대수 (단지정보) {item.complexHouseholds == null ? '미제공' : `${item.complexHouseholds}세대`}</Text> : <Text style={textStyle}>접수 {item.startsAt || '미제공'} ~ {item.endsAt || '미제공'} · <Text style={{color:item.status==='open'?colors.danger:colors.muted,fontWeight:'700'}}>{({open:'접수 중',closed:'마감',upcoming:'접수 예정',unknown:'확인 필요'})[item.status]}</Text></Text>}
     </Pressable>
     <Button label={`${item.title} ${favorite?'관심 해제':'관심 등록'}`} onPress={onFavorite} colors={colors}/>
   </View>;
