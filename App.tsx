@@ -5,7 +5,6 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ComplexScreen, DetailScreen, FavoritesScreen, HomeScreen, HousingList, SettingsScreen } from './src/features/screens';
-import { ReferenceArtwork } from './src/features/ReferenceHome';
 import { useComplexSearch } from './src/hooks/useComplexSearch';
 import { useHousingApp } from './src/hooks/useHousingApp';
 import type { Housing } from './src/models/housing';
