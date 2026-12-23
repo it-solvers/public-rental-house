@@ -31,9 +31,9 @@ test('notice displays region without address and omits unprovided prices',async(
   expect(screen.getByText('공고 상태 일반공고')).toBeTruthy();
   expect(screen.getByText('보증금 정보 미제공 / 월 정보 미제공')).toBeTruthy();
   const detail=await render(<DetailScreen item={item} colors={colors} favorite={false} onFavorite={()=>{}} onLink={()=>{}} onShare={()=>{}} onBack={()=>{}}/>);
-  expect(detail.getByText('소재지: 서울특별시 은평구')).toBeTruthy();
-  expect(detail.getByText('공급 세대수: 90')).toBeTruthy();
-  expect(detail.getByText('이전 공고번호: 21600')).toBeTruthy();
+  expect(detail.getByLabelText('소재지: 서울특별시 은평구')).toBeTruthy();
+  expect(detail.getByLabelText('공급 세대수: 90')).toBeTruthy();
+  expect(detail.getByLabelText('이전 공고번호: 21600')).toBeTruthy();
 });
 
 test('housing form picker selects the filter and can clear it',async()=>{
